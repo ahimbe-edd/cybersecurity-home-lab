@@ -11,8 +11,11 @@
 - Windows 11
 - Kali Linux
 - Active Directory Domain Services (AD DS)
-  
-![Tools Used](assets/Tools-Used.png)
+
+![VirtualBox Manager with four running VMs](assets/Tools-Used.png)
+
+*Figure 1. The four lab VMs running in VirtualBox. Metasploitable 2 has a second (NAT) adapter in this capture, which should be disabled to keep the VM isolated.*
+
 ---
 
 ## Systems Configured
@@ -51,13 +54,12 @@
 
 ### User Accounts Created
 
-| Display Name |
-|---|
-| Tumusiime Micah |
-| Daniel Mbundi |
-| Jeremia Atukunda |
+Three standard user accounts were created in the `Accounts` organizational unit. Their names have been removed for privacy.
 
-![Systems Configured](assets/Systems-Configured.png)
+![Active Directory groups, accounts, and computers](assets/Systems-Configured.png)
+
+*Figure 2. Security groups, user accounts (names redacted), and domain computers in `homelab.local`.*
+
 ---
 
 ## Skills Demonstrated

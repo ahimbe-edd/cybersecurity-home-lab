@@ -33,7 +33,7 @@
 | Minimum Password Length | 14 characters |
 | Password Complexity | Enabled |
 | Password History | 20 passwords |
-| Maximum Password Age | 0 days |
+| Maximum Password Age | 0 (passwords do not expire) |
 
 ### Account Lockout Policy
 
@@ -53,12 +53,15 @@
 | Audit Credential Validation |
 | Audit Account Lockout |
 | Audit User Account Management |
-| Audit Kerberos Authentication |
 | Audit File System |
 | Audit Policy Changes |
 | Audit Sensitive Privilege Use |
 
-![Audit Policies](assets/Audit-Policies-Enabled.png)
+
+![Advanced audit policy settings](assets/Audit-Policies-Enabled.png)
+
+*Figure 1. Credential Validation set to audit success and failure. The highlighted categories contain the other policies listed above. Kerberos auditing was not configured in this capture and is planned.*
+
 ---
 
 ## Skills Demonstrated
@@ -75,4 +78,4 @@
 
 This phase demonstrated the importance of enforcing centralized security policies in enterprise environments.
 
-Strong password and lockout policies significantly reduce the risk of brute-force attacks. The 5-attempt lockout threshold directly counters tools like Hydra used in Phase 4.
+Strong password and lockout policies significantly reduce the risk of brute-force attacks. The 5-attempt lockout threshold is designed to slow password-guessing tools such as Hydra, used in Phase 4. Testing the lockout itself is planned for the next rebuild.

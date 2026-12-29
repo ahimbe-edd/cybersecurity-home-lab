@@ -28,16 +28,16 @@
 
 ## Incident Summary
 
-Splunk SIEM detected multiple failed authentication attempts (Event ID 4625) originating from the Kali Linux VM (192.168.56.20) targeting the Windows 11 workstation (192.168.56.30) over SMB port 445.
+The simulated incident was a password attack (Event ID 4625) from the Kali Linux VM (192.168.56.20) targeting the Windows 11 workstation (192.168.56.30) over SMB port 445.
 
-Additional exploitation activity was identified against Metasploitable 2 (192.168.56.104) via the vsftpd 2.3.4 backdoor on port 21.
+The scenario also included exploitation of Metasploitable 2 (192.168.56.104) via the vsftpd 2.3.4 backdoor on port 21.
 
 ---
 
 ## Incident Response Lifecycle
 
 ### 1. Detection
-- Splunk alert triggered on spike in Event ID 4625
+- Searched Splunk for failed logons (Event ID 4625)
 - Source IP 192.168.56.20 identified as origin of brute-force activity
 
 ### 2. Containment
@@ -53,16 +53,18 @@ Additional exploitation activity was identified against Metasploitable 2 (192.16
 | Action | Detail |
 |---|---|
 | Verified password policies | Confirmed 14-character minimum and lockout threshold active |
-| Confirmed account lockout protections | 5-attempt threshold functioning correctly |
-| Reviewed firewall rules | Confirmed FTP (21) and Telnet (23) blocked at host |
-| Updated Splunk monitoring | Added alert thresholds for faster future detection |
+| Reviewed account lockout policy | 5-attempt threshold configured; live lockout test planned |
+| Reviewed firewall rules | Confirmed FTP (21) and Telnet (23) blocked on the domain controller |
+| Identified monitoring improvement | Alert on repeated Event ID 4625 from one source (planned) |
 
 ### 4. Recovery
 - Restored clean VM states using VirtualBox snapshots
 - Verified all systems returned to pre-incident baseline
 - Re-enabled network adapters after confirming isolation was complete
 
-![Incident Splunk Screen](assets/Splunk-Screen2.png)
+![Illustrative mockup of a Splunk investigation search](assets/Splunk-Screen2.png)
+
+> **Illustrative mockup, not live lab output.** Example of how an analyst could review the incident timeline in Splunk. All events, counts, and times are sample data.
 
 ---
 

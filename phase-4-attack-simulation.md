@@ -32,7 +32,9 @@ nmap -sV -O 192.168.56.0/24
 nmap -A 192.168.56.104
 ```
 
-![nmap metasploit](assets/nmap-Metasploit.png)
+![Nmap scan of Metasploitable 2](assets/nmap-Metasploit.png)
+
+*Figure 1. Nmap identifying vsftpd 2.3.4 on port 21, May 28, 2026.*
 
 **Findings:** Multiple intentionally vulnerable services were identified on Metasploitable 2, including an exposed FTP service running vsftpd 2.3.4.
 
@@ -50,9 +52,11 @@ set LHOST 192.168.56.20
 run
 ```
 
-![Metasploit on Kali Linux](assets/Metasploit-Kali.png)
+![Metasploit session on Metasploitable 2](assets/Metasploit-Kali.png)
 
-**Outcome:** Successfully exploited the vulnerable FTP backdoor on Metasploitable 2 and obtained a root shell.
+*Figure 2. The vsftpd backdoor exploit opening a Meterpreter session, May 28, 2026.*
+
+**Outcome:** Successfully exploited the vulnerable FTP backdoor on Metasploitable 2 and opened a Meterpreter session.
 
 ---
 
@@ -63,9 +67,11 @@ run
 hydra -l Administrator -P passwords.txt smb://192.168.56.30
 ```
 
-**Outcome:** Generated multiple failed authentication attempts against the Windows 11 workstation over SMB (port 445). These events were captured and analyzed in Splunk as Event ID 4625.
+**Outcome:** Launched a password attack against the Windows 11 workstation over SMB (port 445). Failed logons of this type are recorded in Windows as Event ID 4625, the event monitored in Phase 5.
 
-![Attacking Windows 11](assets/Attacking-Windows11.png)
+![Hydra run against Windows 11](assets/Attacking-Windows11.png)
+
+*Figure 3. Hydra starting against the Windows 11 workstation, May 28, 2026. This run used a one-entry password list, so it shows one login attempt. A longer list and a dedicated test account are needed to test the lockout policy.*
 
 ---
 
@@ -94,4 +100,4 @@ hydra -l Administrator -P passwords.txt smb://192.168.56.30
 
 This phase demonstrated how attackers identify and exploit weaknesses in poorly secured systems using publicly available tools.
 
-It also reinforced the importance of logging and monitoring suspicious authentication activity — the Hydra brute-force attempts generated the Event ID 4625 alerts that fed directly into the Splunk dashboards built in Phase 5.
+It also reinforced the importance of logging and monitoring suspicious authentication activity — failed logons (Event ID 4625) are the link between this attack and the Splunk monitoring in Phase 5.
