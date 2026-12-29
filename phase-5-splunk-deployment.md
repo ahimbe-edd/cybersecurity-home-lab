@@ -51,7 +51,7 @@
 index=main EventCode=4625
 ```
 
-**Planned lockout query:** Event ID 4740 records account lockouts. For domain accounts it is logged on the domain controller, so that server's Security log must also be collected.
+**Recommended lockout query (not tested in this lab):** Event ID 4740 records account lockouts. For domain accounts it is logged on the domain controller, so that server's Security log must also be collected.
 
 ```spl
 index=main EventCode=4740
@@ -67,7 +67,7 @@ The search above is designed to surface:
 - The source IP address of the attacking machine
 - Patterns and timing that suggest password guessing
 
-Live search results will be added after the next rebuild. Account lockout detection has not yet been validated.
+Live search results were not captured before the lab was retired, and account lockout detection was not validated.
 
 ---
 

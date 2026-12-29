@@ -53,9 +53,9 @@ The scenario also included exploitation of Metasploitable 2 (192.168.56.104) via
 | Action | Detail |
 |---|---|
 | Verified password policies | Confirmed 14-character minimum and lockout threshold active |
-| Reviewed account lockout policy | 5-attempt threshold configured; live lockout test planned |
+| Reviewed account lockout policy | 5-attempt threshold configured; lockout not validated with a live test |
 | Reviewed firewall rules | Confirmed FTP (21) and Telnet (23) blocked on the domain controller |
-| Identified monitoring improvement | Alert on repeated Event ID 4625 from one source (planned) |
+| Identified monitoring improvement | Alert on repeated Event ID 4625 from one source (recommended, not implemented) |
 
 ### 4. Recovery
 - Restored clean VM states using VirtualBox snapshots

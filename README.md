@@ -58,6 +58,8 @@ flowchart TB
 
 ## Evidence and Known Limitations
 
+**Status:** This lab has been retired and its virtual machines are no longer available. The write-ups are kept as a record of the project, and items marked "not validated" were not tested before it was retired.
+
 **Screenshots from the lab:** VirtualBox, Active Directory, Group Policy, Windows Firewall, Nmap, Metasploit, and Hydra.
 
 **Illustrative mockups:** The Splunk and Nessus dashboard images in Phases 5, 6, and 7. They show the intended layout, and their figures are not lab results. Each one is labelled.
@@ -68,10 +70,10 @@ flowchart TB
 - The Phase 1 screenshot shows a second (NAT) network adapter on Metasploitable 2, so that VM was not fully isolated when it was captured.
 - The captured Hydra run shows one login attempt, which is not enough to test the 5-attempt lockout policy.
 
-**Planned for the next rebuild:**
+**If I rebuilt the lab, I would:**
 
 - Disable every NAT adapter before starting Metasploitable 2
-- Capture live Splunk and Nessus results to replace the mockups
+- Capture live Splunk and Nessus results
 - Test account lockout with a dedicated test account and monitor Event ID 4740
 - Add a second subnet with a firewall between zones
 

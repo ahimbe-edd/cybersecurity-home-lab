@@ -70,7 +70,7 @@ flowchart TB
 
 *Figure 1. Inbound rules on the Windows Server 2022 domain controller. They protect that server only and do not filter traffic between other VMs.*
 
-**Note:** Port 8089 is Splunk's management port. Universal Forwarders usually send data to a separate receiving port, 9997 by convention, which should be confirmed and documented in the next rebuild.
+**Note:** Port 8089 is Splunk's management port. Universal Forwarders usually send data to a separate receiving port, 9997 by convention, which was not documented for this lab.
 
 ---
 
@@ -97,8 +97,8 @@ flowchart TB
 
 A host-only network reduces exposure to external threats and helps contain intentionally vulnerable systems such as Metasploitable 2.
 
-Isolation depends on every adapter. The Phase 1 screenshot shows a second (NAT) adapter on Metasploitable 2, which can give a VM outbound internet access. It should be disabled before the VM is used again.
+Isolation depends on every adapter. The Phase 1 screenshot shows a second (NAT) adapter on Metasploitable 2, which can give a VM outbound internet access. It should be disabled in any lab that uses this VM.
 
-All four VMs share one subnet, so this design isolates the lab but does not segment it. A future version will separate the attacker, server, and workstation zones with a firewall.
+All four VMs share one subnet, so this design isolates the lab but does not segment it. A stronger design would separate the attacker, server, and workstation zones with a firewall.
 
 This phase also demonstrated the importance of isolating penetration testing environments — a standard practice in enterprise security operations.
