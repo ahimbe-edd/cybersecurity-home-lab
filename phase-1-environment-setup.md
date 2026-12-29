@@ -14,7 +14,7 @@
 
 ![VirtualBox Manager with four running VMs](assets/Tools-Used.png)
 
-*Figure 1. The four lab VMs running in VirtualBox. Metasploitable 2 has a second (NAT) adapter in this capture, which should be disabled to keep the VM isolated.*
+*Figure 1. The four lab VMs running in VirtualBox. Metasploitable 2 has a second (NAT) adapter in this capture, which should be disabled in any rebuild to keep the VM isolated.*
 
 ---
 
@@ -77,4 +77,4 @@ Three standard user accounts were created in the `Accounts` organizational unit.
 
 This phase established the foundation of the cybersecurity lab and demonstrated how enterprise systems are centrally managed using Active Directory.
 
-Future improvements include implementing DHCP, DNS monitoring, and centralized patch management.
+Improvements for a similar lab would include DHCP, DNS monitoring, and centralized patch management.
