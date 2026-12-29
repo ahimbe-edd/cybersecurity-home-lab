@@ -6,7 +6,7 @@
 
 ## Tools Used
 
-- Splunk Enterprise Free Edition (Windows Server 2022)
+- Splunk Enterprise (Windows Server 2022)
 - Splunk Universal Forwarder (Windows 11)
 - Windows Event Viewer
 - Kali Linux (log generation)
@@ -15,13 +15,13 @@
 
 ## Steps Performed
 
-1. Installed Splunk Enterprise Free on Windows Server 2022
+1. Installed Splunk Enterprise on Windows Server 2022
 2. Installed Splunk Universal Forwarder on Windows 11
 3. Configured forwarding of Windows Security logs from workstation to SIEM
 4. Configured monitored Event IDs: 4624, 4625, and 4720
 5. Generated failed login attempts from Kali Linux to produce log data
 6. Queried events in Splunk using SPL
-7. Built security dashboards for visual monitoring
+7. Designed security dashboards for visual monitoring
 
 ---
 
@@ -51,27 +51,36 @@
 index=main EventCode=4625
 ```
 
+**Planned lockout query:** Event ID 4740 records account lockouts. For domain accounts it is logged on the domain controller, so that server's Security log must also be collected.
+
+```spl
+index=main EventCode=4740
+```
+
 ---
 
 ## Findings
 
-Splunk successfully detected and surfaced:
+The search above is designed to surface:
 
-- Failed authentication attempts (Event ID 4625) from Kali Linux Hydra attack
-- Source IP addresses of attacking machine
-- Account lockout activity triggered by brute-force threshold
-- Suspicious login patterns and timing anomalies
+- Failed authentication attempts (Event ID 4625)
+- The source IP address of the attacking machine
+- Patterns and timing that suggest password guessing
+
+Live search results will be added after the next rebuild. Account lockout detection has not yet been validated.
 
 ---
 
-## Dashboards Created
+## Dashboard Design
 
 | Dashboard | Purpose |
 |---|---|
 | Failed Logins by Source IP | Visualizes which IPs are generating authentication failures |
 | Account Lockouts Over Time | Tracks lockout frequency and timing patterns |
 
-![Splunk Screen](assets/Splunk-Screen.png)
+![Illustrative mockup of a Splunk dashboard](assets/Splunk-Screen.png)
+
+> **Illustrative mockup, not live lab output.** Proposed layout for the failed-login and lockout dashboards. All counts, dates, accounts, and IP addresses are sample data.
 
 ---
 
@@ -81,7 +90,7 @@ Splunk successfully detected and surfaced:
 - Log Forwarding and Indexing
 - SPL (Search Processing Language)
 - Threat Detection
-- Security Dashboard Development
+- Security Dashboard Design
 - Log Analysis
 
 ---
@@ -90,4 +99,4 @@ Splunk successfully detected and surfaced:
 
 This phase demonstrated the importance of centralized logging and security visibility in enterprise environments.
 
-SIEM platforms significantly improve incident detection and investigation capabilities — the Hydra brute-force attack from Phase 4 produced clear, queryable evidence in Splunk within seconds of the attack running.
+SIEM platforms significantly improve incident detection and investigation capabilities — an attack like the one in Phase 4 leaves failed-logon events that analysts can search, count, and trace to a source.
